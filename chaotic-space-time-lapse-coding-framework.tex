@@ -1,0 +1,509 @@
+% !TeX program = pdflatex
+% An Identity-Isolated, Time-Bound Encoding Framework
+% Based on Discrete Multi-Body Chaotic Spatiotemporal Evolution
+% English version — compile with pdflatex (two passes for TOC) or xelatex.
+
+\documentclass[11pt,a4paper]{article}
+
+% ==================== Packages ====================
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{geometry}
+\geometry{left=2.6cm,right=2.6cm,top=2.8cm,bottom=2.8cm}
+\usepackage{enumitem}
+\setlist{nosep}
+
+% ==================== Theorem environments ====================
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{assumption}[theorem]{Assumption}
+
+% ==================== Document metadata ====================
+\title{\bfseries An Identity-Isolated, Time-Bound Encoding Framework\\ Based on Discrete Multi-Body Chaotic Spatiotemporal Evolution}
+\author{Dong Yi\\[1mm] Jinan Lixin Digital Technology Co., Ltd.\\[2mm]
+\small Research Prototype / Concept Validation Draft}
+\date{December 7, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Traditional cryptographic systems generally adopt a globally unified algorithm and a globally unified key paradigm. Their most profound national-defense risk is not a single key compromise, but the \emph{system-wide avalanche} effect: once the underlying cipher is broken by a breakthrough mathematical attack or by overwhelming computation, all devices, all links, and all real-time tactical data fail simultaneously. This paper addresses that structural weakness by proposing an identity-isolated, time-bound encoding framework for real-time communication. The framework maps plaintext data into a three-dimensional geometric data space and, through conditional fusion, multiple projection-based rearrangement, and discrete multi-body chaotic gravitational evolution, binds the ciphertext strongly to the device identity, the password credential, and the internal spatiotemporal state. Rules are mutually independent across devices, so the result of attacking one device cannot be transferred to others. The framework is positioned as a defense-in-depth enhancement layer above standard authenticated encryption, rather than a replacement for cryptographic primitives; it provides a time-bound fallback for the extreme scenario in which the underlying cipher fails. Drawing on the historical cases of the breaking of the German Enigma and the Japanese naval cipher during the Second World War, the paper argues for the framework's potential value in short-lived tactical real-time communication, while explicitly delimiting its security boundary, applicable scenarios, and limitations. This work is an early-stage conceptual prototype that has not undergone formal cryptanalysis or security certification, and is intended only for academic discussion.
+
+\medskip
+\noindent\textbf{Keywords:} chaotic spatial encoding; real-time communication; identity isolation; time-bound security; defense in depth; tactical communication
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Introduction}
+\label{sec:introduction}
+
+Modern cryptographic systems rest upon a set of mathematical hardness assumptions that have been publicly scrutinized over a long period. The security strength of block ciphers, stream ciphers, public-key ciphers, and authenticated encryption (AEAD) schemes is typically judged by the criterion that ``no efficient attack exists under reasonable computational and time constraints.'' This criterion, however, implicitly carries a structural problem: \textbf{nearly all standardized cryptographic schemes are globally unified and statically deployed}. The same algorithm, the same key-derivation rules, and the same public-key parameters are shared by every device. For an attacker, once the mathematical structure of that algorithm is broken, the resulting attack can be replicated horizontally on an enormous scale, simultaneously compromising historical traffic, live traffic, and future traffic. We refer to this phenomenon as the \emph{system-wide avalanche risk}.
+
+This risk is not a theoretical concern but a lesson repeatedly validated throughout the history of cryptologic warfare. During the Second World War, both the German Enigma machine cipher and the Japanese naval cipher (JN-25) employed force-wide uniform encryption rules and fixed substitution logic. Once the Allies completed their system analysis and constructed cryptanalytic models, Axis tactical communications became almost one-way transparent: by breaking German traffic the Allies grasped Atlantic submarine deployments and Normandy strategic intentions, and by breaking the Japanese naval cipher the United States precisely anticipated the maneuver plan for the Battle of Midway. The common feature of both collapses was not ``a single message being solved by chance'' but rather \textbf{the entire communication domain collapsing at once once the universal architecture was penetrated}.
+
+In the post-quantum era, this structural risk is further amplified. The threat of quantum computing to public-key cryptography has been widely discussed; and even if symmetric ciphers gain short-term relief by enlarging key sizes, the extreme-but-nonzero event of a ``generic algorithmic breakthrough'' still means that all devices deploying that algorithm lose confidentiality at the same instant. For short-lived tactical communication links such as unmanned aerial vehicles, robot dogs, and unmanned swarms, such mass compromise is often catastrophic operationally.
+
+To address the above problem, this paper proposes an \emph{identity-isolated, time-bound encoding framework}. Its core idea is not to construct a mathematically stronger cipher, but to change the shape of risk propagation:
+
+\begin{enumerate}
+    \item \textbf{Break the globally unified rule}: each device owns an independent initialization seed, independent spatial geometric parameters, and independent rearrangement rules, so attack results cannot be reused across devices;
+    \item \textbf{Break the static fixed mapping}: discrete multi-body chaotic dynamics drive the spatial state to evolve rapidly, each time tick corresponds to a unique spatial configuration, and identical plaintext yields entirely different ciphertext at different instants;
+    \item \textbf{Break ``break-once, own-everything''}: the ciphertext is strongly bound to the device identity, the password credential, and the internal spatiotemporal state, such that the loss of any single factor makes recovery impossible;
+    \item \textbf{Establish a time barrier}: the effective lifetime of a real-time message is extremely short; even with sufficient computing power, the attacker must complete the expensive nonlinear state inversion within that window, or the attack fails.
+\end{enumerate}
+
+The framework is positioned as a \textbf{defense-in-depth enhancement layer above standard authenticated encryption}, rather than a replacement for cryptographic primitives. Under the normal condition in which the underlying cipher remains secure, it provides additional defense in depth; under the extreme assumption that the underlying cipher suffers a breakthrough attack, it serves as a time-bound fallback barrier that converts ``mass batch breaking'' into ``a single-point, high-cost attack under a strict time-window constraint.''
+
+The main contributions of this paper are as follows:
+
+\begin{itemize}
+    \item We present an abstract model that maps plaintext into a three-dimensional geometric data space and achieves variable-length encoding through conditional fusion and projection-based rearrangement;
+    \item We introduce a discrete multi-body chaotic gravitational evolution mechanism that strongly binds the ciphertext to the internal spatiotemporal state, producing different ciphertext for identical plaintext at different instants;
+    \item We establish an identity-isolated security model and argue that attack results cannot be horizontally transferred;
+    \item Drawing on historical cases of Second World War cryptanalysis, we systematically examine the system-wide avalanche risk of traditional cryptosystems and map it onto the design motivation of the framework;
+    \item We explicitly delimit the threat model, security boundary, applicable scenarios, and limitations, avoiding overstatement of security strength.
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related} reviews related work; Section~\ref{sec:threat} gives the threat model and design goals; Section~\ref{sec:architecture} describes the overall system architecture; Section~\ref{sec:space} elaborates the data-space encoding mechanism; Section~\ref{sec:chaos} elaborates the discrete multi-body chaotic temporal evolution; Section~\ref{sec:security} conducts the security analysis; Section~\ref{sec:history} provides historical case validation; Section~\ref{sec:application} discusses application scenarios; Section~\ref{sec:limitation} discusses limitations and future work; and Section~\ref{sec:conclusion} concludes the paper.
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Standard Cryptographic Systems and Authenticated Encryption}
+
+Modern symmetric cryptography is represented by the Advanced Encryption Standard (AES), which, together with authenticated encryption modes (such as GCM and CCM), provides confidentiality and integrity. Public-key cryptosystems (RSA, ECC, and post-quantum candidate schemes) handle key agreement and identity authentication. The security of these schemes rests on mathematical hardness assumptions that have been scrutinized through decades of public analysis and competitions, and their security boundary is relatively clear: under the premises of confidential keys, correct implementation, and compliant randomness, they resist known attacks within current computational capabilities. Their common feature, however, is that \textbf{the algorithm and its rules are globally uniform}. Once the algorithm is penetrated by a generic attack method, its security boundary fails for all users simultaneously.
+
+\subsection{Chaos-Based Cryptography}
+
+Because chaotic systems are extremely sensitive to initial conditions and exhibit pseudo-random behavior, they have long been studied for encryption. Prior work has proposed chaos-map-based stream ciphers, image encryption, and block-permutation schemes. The core advantage of chaos-based cryptography lies in the high complexity of the state space and the unpredictability of trajectories; its common weakness is that continuous chaotic maps may degenerate on finite-precision computers, exhibit short cycles, or produce structure exploitable by statistical analysis. The distinction between this paper and classical chaos-based cryptography is that we do not use chaotic maps to directly generate a keystream; instead, we use chaotic multi-body dynamics to \emph{drive the evolution of the spatial state}, and we explicitly require fixed-point discretization to guarantee deterministic synchronization between sender and receiver.
+
+\subsection{Geometric and Spatial Encoding}
+
+Geometric encoding, space-filling curves (such as Hilbert curves), and multiresolution three-dimensional encoding are widely used in graphics and data compression. These methods focus on the organization and compression efficiency of data in geometric space rather than on security. This paper borrows the form of spatial encoding and fusion compression but places it within a security framework of identity isolation and chaotic evolution, so that geometric arrangement becomes a vehicle for confidentiality and obfuscation rather than merely a data-organization mechanism.
+
+\subsection{Distinction from This Work}
+
+In summary, this paper does not claim to construct a stronger cryptographic primitive; rather, it proposes a \emph{risk-shape transformation mechanism}: stacking identity-isolated spatial encoding and time-bound chaotic evolution on top of standard cryptography, thereby converting ``mass batch breaking'' into ``a single-point, high-cost, time-constrained attack.'' This design philosophy has been less systematically discussed in the existing literature, particularly with respect to the time-bound fallback value in tactical short-lived communication scenarios.
+
+% =====================================================================
+\section{Threat Model and Design Goals}
+\label{sec:threat}
+
+\subsection{Threat Model}
+\label{sec:threat-model}
+
+We adopt the following threat model and use it to delimit the applicable scope of the security argument.
+
+\begin{assumption}[Attacker capability]\label{as:attacker}
+The attacker possesses: (1) the ability to mount a breakthrough mathematical attack against the underlying standard cryptographic algorithm, i.e., to break the mathematical structure of the deployed AEAD or key-agreement algorithm at reasonable cost; (2) nation-state or even military-grade computing power, capable of deploying massive parallel computation; (3) complete knowledge of the entire source code, algorithm logic, and dynamical equations (the strongest assumption under Kerckhoffs' principle); and (4) the ability to intercept, store, and analyze ciphertext traffic offline.
+\end{assumption}
+
+\begin{assumption}[Defender-side premises]\label{as:defender}
+The time-bound fallback of the framework is meaningful only when the following premises hold: (1) \textbf{the key material has not been leaked}---the attacker cannot obtain the key directly through side channels, physical capture, or insider leakage, since otherwise the attacker could follow the normal decryption path and the framework no longer constitutes an additional barrier; (2) \textbf{the per-device instance rules have not been leaked}---the private spatial parameters and initialization seed of each device identity have not been directly stolen; (3) \textbf{the attacker cannot synchronize the internal spatiotemporal state in real time}---the attacker cannot continuously obtain a controllable chosen-plaintext oracle to correct the state estimate in real time; and (4) the business scenario is \emph{real-time transmission}, with a short message lifetime and no requirement for long-term archival decryption.
+\end{assumption}
+
+\subsection{Design Goals}
+\label{sec:goal}
+
+Under the above threat model, the framework pursues the following goals:
+
+\begin{enumerate}
+    \item \textbf{Normal-condition defense in depth}: when the underlying cipher is secure, act as an additional obfuscation layer that raises the cost of offline ciphertext analysis and batch breaking;
+    \item \textbf{Failure fallback}: when the underlying cipher is mathematically broken, rely on identity isolation and temporal evolution to prevent system-wide mass compromise;
+    \item \textbf{Horizontal isolation}: the result of attacking a single device cannot be transferred to other devices;
+    \item \textbf{Time barrier}: make the time required for the attacker to complete state inversion exceed the effective lifetime of the message.
+\end{enumerate}
+
+\begin{remark}[Non-goals]
+The framework does not address key leakage, certificate forgery, key extraction after physical capture, long-term archival auditability, or non-repudiation; these belong to key management, identity authentication, and the protocol layer.
+\end{remark}
+
+% =====================================================================
+\section{System Architecture}
+\label{sec:architecture}
+
+The framework adopts a layered stacking architecture. Figure~\ref{fig:arch} shows the overall flow: plaintext first enters the data-space encoding layer, and, after conditional fusion and projection-based rearrangement, is passed to the standard authenticated encryption layer to produce the ciphertext; the decryption flow runs in reverse. The state of the data-space encoding layer is driven by discrete multi-body chaotic dynamics and is bound to the device identity, the password credential, and the internal spatiotemporal state.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    block/.style={draw, rounded corners=3pt, minimum height=1.1cm, minimum width=2.55cm, align=center, fill=blue!6},
+    arrow/.style={-{Stealth[length=3mm]}, thick}
+]
+\node[block] (plain) {Plaintext $m$};
+\node[block, right=0.95cm of plain] (space) {Data-space encoding\\layer (fusion /\\projection-rearrangement)};
+\node[block, right=0.95cm of space] (aead) {Standard AE layer\\(AEAD + certificates)};
+\node[block, right=0.95cm of aead] (cipher) {Ciphertext $c$};
+
+\node[block, below=1.2cm of space, fill=orange!10] (chaos) {Discrete multi-body\\chaotic evolution $\mathbf{x}_t$};
+\node[block, below=1.2cm of aead, fill=orange!10] (id) {Device identity $\rho_{id}$\\credential $K$};
+
+\draw[arrow] (plain) -- (space);
+\draw[arrow] (space) -- (aead);
+\draw[arrow] (aead) -- (cipher);
+\draw[arrow] (chaos) -- (space);
+\draw[arrow] (id) -- (space);
+\draw[arrow] (id) -- (aead);
+\end{tikzpicture}
+\caption{System architecture: the data-space encoding layer is stacked on the standard authenticated encryption layer; the spatial state is driven by chaotic dynamics and bound to the device identity.}
+\label{fig:arch}
+\end{figure}
+
+The architecture follows these principles:
+
+\begin{enumerate}
+    \item \textbf{The confidentiality and integrity baseline is delegated to standard cryptography}. We do not construct our own block-cipher or stream-cipher confusion function, thereby avoiding the hidden structural flaws of a home-grown cryptographic core;
+    \item \textbf{The data-space encoding layer is responsible for breaking fixed bit correspondence}. Through conditional fusion, projection-based rearrangement, and state evolution, it eliminates the stable analyzable relation between plaintext and ciphertext;
+    \item \textbf{The authentication boundary covers the entire post-transformation content}. The recommended ordering is ``spatial transformation $\to$ AEAD,'' so that the authentication tag covers the fused, projected, and rearranged ciphertext and prevents the attacker from tampering with the obfuscation layer alone;
+    \item \textbf{Identity and state are strongly bound}. Each device identity independently derives its spatial parameters, and the internal spatiotemporal state evolves independently, with no sharing.
+\end{enumerate}
+
+% =====================================================================
+\section{Data-Space Encoding Mechanism}
+\label{sec:space}
+
+\subsection{Formal Definition of the Data Space}
+\label{sec:space-def}
+
+\begin{definition}[Data space]\label{def:space}
+A data space is defined as a triple
+\begin{equation}
+    \mathcal{S} = \left( \mathcal{G},\, \mathcal{T},\, \mathcal{R} \right),
+\end{equation}
+where $\mathcal{G}$ is the set of interactive geometric structures in the space, $\mathcal{T}$ is the set of internal time ticks, and $\mathcal{R}$ is the set of projection and rearrangement rules. The data space itself is an empty geometric space, internally pre-populated with multiple interactive geometric structures.
+\end{definition}
+
+Each device identity $\rho_{id}$ corresponds to an independent set of instance parameters:
+\begin{multline}
+    \mathcal{S}(\rho_{id}) = \bigl( \mathcal{G}(\rho_{id}),\, \mathcal{T}(\rho_{id}), \\
+    \mathcal{R}(\rho_{id}) \bigr),
+\end{multline}
+where the geometric-structure set, the temporal-evolution baseline, and the projection and rearrangement rules are all independently randomly sampled per identity.
+
+\subsection{Data Filling and Mapping}
+\label{sec:mapping}
+
+Let the plaintext $m$ be partitioned and mapped to vertex data or geometric-structure attributes in the space. The mapping function
+\begin{equation}
+    \phi_{id,t}: \{0,1\}^{*} \longrightarrow \mathcal{G}(\rho_{id})
+\end{equation}
+depends on the device identity $\rho_{id}$ and the current internal time tick $t$; that is, identical plaintext is filled into different spatial positions and geometric structures on different devices and at different instants.
+
+\subsection{Conditional Fusion and Variable-Length Encoding}
+\label{sec:fusion}
+
+The data space allows adjacent geometric structures to fuse when a specific condition is met. A typical case is as follows: if the data on the adjacent faces of two neighboring spatial cubes are equal, the two cubes fuse, reducing the encoding length of that local region from $16$~bit to $12$~bit. Formally, define the fusion-decision function
+\begin{equation}
+    F(\mathbf{v}_a, \mathbf{v}_b) =
+    \begin{cases}
+        \text{fuse}, & \text{if } \mathbf{v}_a = \mathbf{v}_b, \\[2pt]
+        \text{remain separate}, & \text{otherwise},
+    \end{cases}
+\end{equation}
+where $\mathbf{v}_a, \mathbf{v}_b$ are the data on the adjacent faces.
+
+\begin{remark}[Security effect of variable length]
+Conditional fusion makes the output length depend on the plaintext content itself, thereby breaking the fixed-block-boundary assumption of traditional block ciphers. Different plaintexts under different spatial arrangements produce ciphertexts of different lengths, and an attacker lacking the fusion-decision and split-recovery rules can hardly establish a stable plaintext--ciphertext bit correspondence. It should be noted, however, that the length distribution introduced by fusion may itself carry statistical information; in engineering implementation it should therefore be combined with the encapsulation boundary of authenticated encryption to avoid exposing the length feature separately.
+\end{remark}
+
+\subsection{Projection and Multi-Pass Rearrangement}
+\label{sec:projection}
+
+The conversion between spatial data and binary data is not a one-to-one simple mapping but passes through multiple obfuscation and rearrangement steps. Geometrically, the situation is analogous to the projection of a three-dimensional object onto a two-dimensional plane: the same two-dimensional projection may correspond to a large number of three-dimensional configurations, and a two-dimensional observer can hardly reconstruct the three-dimensional object uniquely. In this framework, the conversion from spatial structure to binary serialization depends on the identity-private rules $\mathcal{R}(\rho_{id})$; an attacker lacking these rules cannot establish a fixed ``bit--spatial-structure'' correspondence table.
+
+Let the composite projection-and-rearrangement transformation be
+\begin{equation}
+    \pi_{id,t}: \mathcal{G}(\rho_{id}) \longrightarrow \{0,1\}^{*},
+\end{equation}
+then the complete data-space encoding can be written as
+\begin{equation}
+    s = \pi_{id,t} \circ F \circ \phi_{id,t}(m),
+\end{equation}
+where $F$ denotes the conditional-fusion operation. It must be emphasized that, for the plaintext to be uniquely recoverable during decryption, the entire transformation must be deterministic and uniquely invertible under the premise that \textbf{the rules and the state are both known}. We require that the spatial transformation behave as a many-to-one mapping of high degrees of freedom when the identity rules and spatiotemporal state are absent, while being uniquely invertible when the legitimate communicating parties have synchronized the rules and the state.
+
+% =====================================================================
+\section{Discrete Multi-Body Chaotic Temporal Evolution}
+\label{sec:chaos}
+
+\subsection{Gravitational Interaction Model}
+\label{sec:gravity}
+
+The geometric structures in the data space are assigned time-based motion rules. Let the origin of the data space be the core of the data-space universe; other filled data revolve around the core according to the rules, and multiple spatial geometric structures exist in the vicinity, interacting through simulated gravitation. At every time tick, the relative positions of all geometric structures are unique.
+
+Let the state vector of $N$ geometric structures be
+\begin{equation}
+    \mathbf{x}_t = \left\{ \left( \mathbf{p}_i(t),\, \mathbf{v}_i(t) \right) \right\}_{i=1}^{N},
+\end{equation}
+where $\mathbf{p}_i(t)$ is the position of the $i$-th geometric structure at time tick $t$ and $\mathbf{v}_i(t)$ is its velocity. The gravitational interaction between geometric structures obeys
+\begin{equation}
+    \mathbf{F}_{ij}(t) = G \, \frac{m_i m_j}{\left| \mathbf{r}_{ij}(t) \right|^{3}} \, \mathbf{r}_{ij}(t),
+\end{equation}
+where $\mathbf{r}_{ij}(t) = \mathbf{p}_j(t) - \mathbf{p}_i(t)$ is the relative-position vector, $m_i, m_j$ are the masses of the geometric structures, and $G$ is the coupling constant. To avoid singularities, an implementation should impose a lower bound on $\left| \mathbf{r}_{ij}(t) \right|$.
+
+\subsection{Fixed-Point Discretization}
+\label{sec:discretization}
+
+Three-body and general multi-body gravitational systems are extremely sensitive to numerical error; tiny floating-point rounding differences can cause the sender and receiver states to diverge after only a few steps. To guarantee deterministic synchronization, this paper explicitly requires:
+
+\begin{enumerate}
+    \item all states to use \textbf{fixed-point integer arithmetic} and no floating point;
+    \item the integration step size, the force-quantization formula, and the boundary rules to be strictly fixed;
+    \item the evolution result to be modeled as a \textbf{discrete state machine}, rather than relying on continuous physical simulation.
+\end{enumerate}
+
+The discretized velocity and position updates can be written as
+\begin{align}
+    \mathbf{v}_i(t+1) &= \mathbf{v}_i(t) + \left\lfloor \alpha \sum_{j \neq i} \mathbf{F}_{ij}(t) \right\rfloor, \\
+    \mathbf{p}_i(t+1) &= \mathbf{p}_i(t) + \mathbf{v}_i(t+1),
+\end{align}
+where $\alpha$ is the fixed-point step-size parameter and $\lfloor \cdot \rfloor$ denotes fixed-point quantization.
+
+\subsection{Chaoticity and Unpredictability}
+\label{sec:chaoticity}
+
+The core property of the three-body system is that the equations are deterministic and the evolution rules are deterministic, yet the system is extremely sensitive to initial conditions and its long-term trajectory is unpredictable. We exploit this property so that the evolution of the spatial state appears unpredictable to an external observer. Specifically:
+
+\begin{itemize}
+    \item \textbf{For the external observer}: without knowledge of the complete high-dimensional state vector, predicting the geometric positions at the next tick is practically impossible, and the chaotic effect closes off the prediction channel;
+    \item \textbf{For the legitimate communicating parties}: as long as both sides hold a synchronized complete state, each step deterministically computes the next spatial arrangement, satisfying the hard requirement that decryption be reproducible.
+\end{itemize}
+
+\begin{remark}[Chaos is not true randomness]
+Chaos is deterministic; it is merely ``hard to predict,'' not random in the information-theoretic sense. If the attacker obtains a stable oracle, state estimation remains possible in theory, though at extremely high cost. We therefore position this as an engineering- and computation-level countermeasure rather than a guarantee of mathematical non-inferability.
+\end{remark}
+
+\subsection{State Synchronization and Timestamp Semantics}
+\label{sec:sync}
+
+The ``timestamp'' in this paper is not the real-world wall-clock time but the \emph{timestamp inside the simulated space}. Different timestamps correspond to unique spatial states. Server restarts and system-time resets do not affect the internal timestamp, because the internal state is independently maintained by the persistent evolution-state vector. It is very difficult for an attacker to force the server state to a historical time tick.
+
+In a real-time-transmission scenario, the synchronization-window size must be traded off: a larger window is more fault-tolerant but leaves a larger attemptable state space for the attacker. A feasible compromise is to align using a lightweight state digest that is used only for synchronization and does not reveal the complete spatial state.
+
+% =====================================================================
+\section{Security Analysis}
+\label{sec:security}
+
+\subsection{Resistance to Classical Cryptanalysis}
+\label{sec:resist-classical}
+
+Traditional block-cipher analysis (differential analysis, linear analysis, and known-plaintext attacks) relies on stable plaintext--ciphertext bit correspondence, fixed block boundaries, and reproducible transformation relations. The framework breaks these premises from the following directions:
+
+\begin{enumerate}
+    \item conditional fusion makes the output length variable, breaking fixed block boundaries;
+    \item projection-based rearrangement and multiple obfuscation eliminate any fixed bit correspondence between plaintext and ciphertext;
+    \item chaotic temporal evolution makes identical plaintext produce entirely different ciphertext at different instants;
+    \item the ciphertext carries no self-describing metadata of the spatial structure, cutting off the analysis path of reading the spatial topology from within the ciphertext.
+\end{enumerate}
+
+It should be noted that the above mechanisms raise the \emph{practical cost} of attacks rather than mathematically eliminating all attack paths. The precise statement is: in the absence of the instance-private rules and of a sufficiently strong constraining oracle, reconstructing the spatial configuration and plaintext from offline ciphertext is computationally prohibitive and economically infeasible in most scenarios.
+
+\subsection{Oracle Attacks and Identity Isolation}
+\label{sec:oracle}
+
+An attacker may attempt to learn the transformation relation through a chosen-plaintext oracle. The key constraint of the framework is that \textbf{the oracle is bound to the device identity}:
+
+\begin{itemize}
+    \item each device identity $\rho_{id}$ is bound to an independent set of spatial parameters, encoding methods, and obfuscation schemes;
+    \item an oracle obtained for device $A$ can only be used to learn the state evolution of device $A$;
+    \item the learned state-estimation model and fitted parameters cannot be directly transferred to devices $B, C$;
+    \item to break multiple devices in batch, the attacker must collect and fit each target separately.
+\end{itemize}
+
+\begin{remark}[Generator isolation]
+If the obfuscation schemes of all identities are derived from the same master generating function, there is a risk of reverse-engineering that generating function and then predicting the parameters of new identities. The defensive countermeasure is that the initialization entropy source of each identity must be independent, high-entropy, and non-derivable from other identities. As long as each instance seed is sampled independently and uniformly at random, the cross-identity generalization channel is severed.
+\end{remark}
+
+\subsection{Time-Barrier Analysis}
+\label{sec:time-barrier}
+
+The core security mechanism of the framework is the \emph{time barrier}. Let the effective lifetime of a message be $T_{\text{life}}$ and the time required for the attacker to complete state inversion be $T_{\text{attack}}$; then a necessary condition for a successful attack is
+\begin{equation}
+    T_{\text{attack}} \le T_{\text{life}} .
+\end{equation}
+
+In real-time-communication scenarios, the message lifetime is usually extremely short (the validity of an instruction-type message may be only hundreds of milliseconds to a few seconds). The attacker, by contrast, must complete high-dimensional nonlinear state inversion, geometric-configuration reconstruction, and plaintext recovery, whose computational cost far exceeds the effective lifetime of a single message. Even if the attacker eventually completes the inversion, the corresponding spatial tick has already evolved forward, and the result is no longer useful for subsequent messages. The security criterion of the framework is therefore shifted from ``whether it can be computed'' to \textbf{``whether it can be computed in time.''}
+
+This barrier holds only if the state-evolution step size and the chaotic divergence speed match the message lifetime. If the state updates too slowly while the attacker's computing power is sufficiently fast, the attacker may complete state estimation within the window.
+
+\subsection{Side-Channel Discussion}
+\label{sec:side-channel}
+
+Different spatial configurations, fusion branches, and computation paths may induce differences in running time and memory-access patterns, forming timing side channels. A high-quality targeted attacker may exploit these differences to infer features of the current spatial state. The framework cannot automatically resist side channels; engineering implementation must consider constant-time implementation, branch balancing, and cache-access-pattern equalization.
+
+\subsection{Security Boundary}
+\label{sec:boundary}
+
+Summarizing the above analysis, the security boundary of the framework can be stated as follows:
+
+\begin{itemize}
+    \item \textbf{It can provide}: identity isolation, spatiotemporal binding, resistance to batch offline analysis, and time-bound fallback;
+    \item \textbf{It cannot provide}: resistance to key leakage, resistance to high-quality side-channel key extraction, long-term archival auditability, non-repudiation, or formally provable security;
+    \item \textbf{It depends on}: un-leaked keys, un-leaked instance rules, the attacker's inability to synchronize state in real time, bias-free fixed-point implementation, and a reliable synchronization mechanism.
+\end{itemize}
+
+% =====================================================================
+\section{Historical Case Validation}
+\label{sec:history}
+
+The history of cryptologic warfare in the Second World War fully exposes the structural weakness of traditional force-wide unified cryptographic systems. This section uses two classic cases to explain the historical basis of the framework's design motivation.
+
+\subsection{The German Enigma Cipher}
+\label{sec:enigma}
+
+The German Enigma machine cipher adopted a force-wide uniform system and uniform rules. After Allied cryptanalytic forces, including the Turing team, broke the machine logic and the key mechanism, German tactical communications became nearly one-way transparent: Atlantic submarine deployments, North African battle plans, and even Normandy strategic intentions were all grasped by the Allies. The breaking of Enigma is regarded as having directly shortened the Second World War.
+
+Its fatal root cause is that \textbf{the universal encryption architecture has neither device isolation nor a time barrier}. Once the attacker has fully understood the system, all real-time military instructions and tactical communications are laid bare, and the attack results remain reusable over the long term.
+
+\subsection{The Japanese Naval Cipher}
+\label{sec:jn25}
+
+The Japanese naval cipher (JN-25) likewise employed a uniform codebook and fixed substitution rules. After the United States gradually broke it and continuously tracked it, it precisely anticipated the maneuver deployment for the Battle of Midway and formulated the interception plan accordingly. Throughout the Pacific War, Japanese tactical communications remained in a state of one-way transparent surveillance.
+
+Its root cause of failure is the same as Enigma's: \textbf{reliance on a fixed, global, uniform cryptographic system with no individual isolation, no dynamic chaotic evolution, and no instant-expiry mechanism}.
+
+\subsection{Lessons and Their Correspondence with the Framework}
+\label{sec:lesson}
+
+The common features of the two cipher collapses can be summarized in Table~\ref{tab:history}. Each design element of the framework correspondingly targets these historical lessons.
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondence between the WWII cipher failures and the framework}
+\label{tab:history}
+\small
+\begin{tabular}{p{4.5cm}p{4.6cm}p{4.5cm}}
+\toprule
+\textbf{Historical lesson} & \textbf{Consequence} & \textbf{Framework countermeasure} \\
+\midrule
+Force-wide uniform encryption rule & Break once, lose the whole domain & Independent spatial rule per device \\
+Static fixed substitution mapping & Plaintext--ciphertext relation analyzable & Chaotic spatiotemporal evolution, conditional fusion \\
+Attack results reusable long-term & Historical and future traffic fully transparent & Time-bound, instant expiry \\
+Rules graspable as a whole & Batch automated decryption & Identity isolation, non-transferable results \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+It is worth emphasizing that even in the modern era, military and commercial cryptosystems still retain the fundamental feature of a ``globally unified algorithm'' at the architectural level. Modern AES, national cryptographic algorithms, and various military cipher schemes only raise mathematical complexity and do not eliminate the architectural flaw of the Second World War. As long as an algorithmic mathematical breakthrough, supercomputing suppression, or quantum cryptanalysis emerges in the future, the tactical communications of modern unmanned swarms, unmanned aerial vehicles, and robot dogs may still reproduce the historical tragedy of ``system-wide collapse at once.'' The framework is proposed precisely to address this structural shortcoming.
+
+% =====================================================================
+\section{Application Scenarios}
+\label{sec:application}
+
+\subsection{Representative Scenario: Tactical Real-Time Communication}
+\label{sec:tactical}
+
+The core business positioning of the framework is \emph{real-time communication} (short-lived, one-time, real-time interactive data), and its representative flagship application scenario is military tactical real-time communication, including the frontline instruction links of unmanned aerial vehicles, robot dogs, and unmanned swarms. This scenario has the following features that are highly compatible with the framework:
+
+\begin{enumerate}
+    \item \textbf{Extremely short message lifetime}: a control instruction or a sensor report loses execution significance within hundreds of milliseconds to a few seconds;
+    \item \textbf{Zero tolerance for batch breaking}: once a swarm is batch-intercepted and interpreted, or its instructions are forged and hijacked, the consequences are severe;
+    \item \textbf{Post-hoc undecryptability is acceptable}: tactical instructions need no long-term archival and require only real-time transmission;
+    \item \textbf{System-wide failure is the most feared outcome}: compared with a single-point loss, system-wide batch interception is the more unacceptable risk.
+\end{enumerate}
+
+In this scenario, the value of the framework is as follows: \textbf{even if the underlying cipher is broken and the attacker possesses military-grade computing power, as long as the key itself is not leaked, the framework relies on identity isolation and chaotic temporal evolution to convert batch breaking into a single-point high-cost attack constrained by the message lifetime}. The attacker cannot complete high-dimensional state inversion within the extremely short window; even if it is eventually completed, the corresponding spatial state has already evolved forward.
+
+\subsection{Other Industries}
+\label{sec:other}
+
+The framework does not position finance, civil, or government-enterprise communications as flagship scenarios, nor does it provide endorsement for them. The reason is that the core demands of industries such as finance include long-term auditability, transaction non-repudiation, post-hoc traceability, compliance certification, and provable security, which are in tension with the framework's positioning of ``real-time timeliness and acceptable post-hoc invalidity.'' Other industries may assess the applicability of the framework on their own and bear the associated risks.
+
+\subsection{Applicability}
+\label{sec:applicability}
+
+\begin{itemize}
+    \item \textbf{Applicable}: low-latency, one-time real-time communication; countering automated packet capture and batch scanning; multi-independent-instance deployment where one hopes to ``break one without implicating the others'';
+    \item \textbf{Not applicable}: archived data requiring long-term reliable decryption; high-loss, high-reordering, weak-network environments (where synchronization fails easily); scenarios with hard requirements for provable security and compliance-oriented cryptographic certification.
+\end{itemize}
+
+% =====================================================================
+\section{Limitations and Future Work}
+\label{sec:limitation}
+
+As an early-stage conceptual prototype, the framework has the following limitations:
+
+\begin{enumerate}
+    \item \textbf{Lack of formal security proof}. We give no lower bound on the computational complexity of inverting the chaotic-dynamics state, and the framework has not undergone large-scale cryptanalytic scrutiny;
+    \item \textbf{Synchronization stability unverified}. Chaotic systems are sensitive to synchronization bias, and usability under strong-interference, high-loss wireless environments remains to be verified;
+    \item \textbf{Side-channel risks unresolved}. Timing differences across computation paths may leak state information; constant-time implementation and branch balancing are not yet complete;
+    \item \textbf{State persistence is a single point of asset}. To support state continuation after restart, the high-dimensional state vector must be persistently stored, and its storage security is critical;
+    \item \textbf{No production-grade implementation}. We provide only a conceptual model, with no engineering-verified deployable version.
+\end{enumerate}
+
+Future work includes: designing a state-digest synchronization mechanism that balances stability and resistance; completing constant-time implementation of the fixed-point dynamics; conducting state-estimation experiments under a chosen-plaintext oracle to evaluate the actual cost of state inversion; formally specifying the encapsulation ordering and authentication boundary between the framework and standard AEAD; and verifying synchronization reliability in simulation environments.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper targets the structural weakness of traditional cryptosystems---``globally unified algorithm, break-once-lose-all''---and proposes an identity-isolated, time-bound encoding framework for real-time communication. The framework maps plaintext into a three-dimensional geometric data space and, through conditional fusion, projection-based rearrangement, and discrete multi-body chaotic gravitational evolution, strongly binds the ciphertext to the device identity, the password credential, and the internal spatiotemporal state; the rules of different devices are mutually independent, and attack results cannot be horizontally transferred. The framework is positioned as a defense-in-depth enhancement layer above standard authenticated encryption: it provides additional defense in depth when the underlying cipher is secure, and provides a time-bound fallback under the extreme assumption that the underlying cipher is broken.
+
+Drawing on the historical cases of the breaking of the German and Japanese ciphers during the Second World War, this paper argues for the historical root and contemporary persistence of the system-wide avalanche risk in traditional cryptosystems, and explains how the framework correspondingly remedies this structural shortcoming. In tactical short-lived real-time communication, the framework can convert ``system-wide batch breaking'' into ``a single-point high-cost attack under a strict time-window constraint,'' with clear potential value.
+
+The security argument of the framework rests on explicit premises, and its positioning is a risk-isolation and time-delay mechanism rather than a mathematically stronger cryptographic primitive. As an early-stage conceptual prototype, it still requires formal analysis, engineering-implementation validation, and independent cryptologic review. This paper hopes to offer a new way of thinking about risk-shape transformation for real-time-communication security.
+
+% =====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{enigma} F.~H. Hinsley and A.~Stripp (eds.), \emph{Codebreakers: The Inside Story of Bletchley Park}, Oxford University Press, 1993.
+
+\bibitem{turing} A.~M. Turing, ``On Computable Numbers, with an Application to the Entscheidungsproblem,'' \emph{Proceedings of the London Mathematical Society}, vol.~42, pp.~230--265, 1936.
+
+\bibitem{jn25} J.~Prados, \emph{Combined Fleet Decoded: The Secret History of American Intelligence and the Japanese Navy in World War II}, Random House, 1995.
+
+\bibitem{midway} G.~W. Prange, D.~M. Goldstein, and K.~V. Dillon, \emph{Miracle at Midway}, McGraw-Hill, 1982.
+
+\bibitem{aes} J.~Daemen and V.~Rijmen, \emph{The Design of Rijndael: AES --- The Advanced Encryption Standard}, Springer, 2002.
+
+\bibitem{gcm} M.~Dworkin, ``Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,'' NIST Special Publication 800-38D, 2007.
+
+\bibitem{aead} P.~Rogaway, ``Authenticated-Encryption with Associated-Data,'' \emph{Proc.\ 9th ACM Conference on Computer and Communications Security (CCS)}, pp.~98--107, 2002.
+
+\bibitem{poincare} H.~Poincar\'e, \emph{Les M\'ethodes Nouvelles de la M\'ecanique C\'eleste}, Gauthier-Villars, 1892--1899.
+
+\bibitem{lorenz} E.~N. Lorenz, ``Deterministic Nonperiodic Flow,'' \emph{Journal of the Atmospheric Sciences}, vol.~20, no.~2, pp.~130--141, 1963.
+
+\bibitem{chaos-crypto} L.~Kocarev, ``Chaos-Based Cryptography: A Brief Overview,'' \emph{IEEE Circuits and Systems Magazine}, vol.~1, no.~3, pp.~6--21, 2001.
+
+\bibitem{hilbert} H.~Sagan, \emph{Space-Filling Curves}, Springer, 1994.
+
+\bibitem{pqc} National Institute of Standards and Technology, ``Post-Quantum Cryptography Standardization,'' \url{https://csrc.nist.gov/projects/post-quantum-cryptography}, 2016.
+
+\bibitem{kerckhoffs} A.~Kerckhoffs, ``La Cryptographie Militaire,'' \emph{Journal des Sciences Militaires}, vol.~9, pp.~5--38, 1883.
+
+\end{thebibliography}
+
+% =====================================================================
+\appendix
+\section{Positioning Statement for This Proposal}
+
+The framework described in this paper is an \textbf{early-stage conceptual research proposal}, intended only for academic discussion. The framework:
+
+\begin{itemize}
+    \item has not undergone formal cryptanalysis, security evaluation, or equipment certification;
+    \item does not constitute a security guarantee for any military-communication product;
+    \item has no production-grade implementation deployable on military equipment;
+    \item is not recommended for direct use in any real communication scenario.
+\end{itemize}
+
+Any consequences arising from the use, modification, or deployment of the code or ideas of this proposal are borne by the user. The authors make no warranty, express or implied, regarding the security of this proposal.
+
+\end{document}
